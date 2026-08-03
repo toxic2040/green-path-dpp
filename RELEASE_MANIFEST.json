@@ -7,8 +7,8 @@
     },
     {
       "path": "CITATION.cff",
-      "sha256": "c4602c2e0104fd3604a1800ca06a97f08db1b09c78e5120ac1ef160f98e85739",
-      "size": 425
+      "sha256": "6b44c9aa2e89cb3770df02b1278e76d34b897d68c66bbc90888c7f0d6b654ff0",
+      "size": 645
     },
     {
       "path": "LICENSE",
@@ -27,8 +27,8 @@
     },
     {
       "path": "README.md",
-      "sha256": "bd385b2c4e6b39d021063ca3e7355fd23be355da95db6dfc7399fb47927f8565",
-      "size": 4897
+      "sha256": "93c1e8fc472b4852f73a817162262b892394312ee13eb0c820b2aae624a56ed6",
+      "size": 5250
     },
     {
       "path": "docs/CLAIM_BOUNDARY.md",
@@ -37,13 +37,13 @@
     },
     {
       "path": "docs/algorithm-note.md",
-      "sha256": "ef7cc59059802914b438133a7791f574db48886a381319ccaee9ced6df3c65ee",
-      "size": 13145
+      "sha256": "4382b852ceadca2c0f99a2d5d66a427387d291586172342874407048d1f48984",
+      "size": 13919
     },
     {
       "path": "pyproject.toml",
-      "sha256": "db68a70430fd39c9d6836b0fc592456a3a4b548d98db63891e793e9d4fef7e74",
-      "size": 1295
+      "sha256": "0f9f7ffa9ff1b9268e4768c54709557b71dd7e41bcf72ccd2ddfb6f87a9f5971",
+      "size": 1418
     },
     {
       "path": "scripts/build_release_manifest.py",
@@ -72,8 +72,8 @@
     },
     {
       "path": "src/green_path_dpp/cli.py",
-      "sha256": "f5c3ec7fb77e767d893d3f47b4cf273b5f0256070502109b0c9766c87739afdf",
-      "size": 5507
+      "sha256": "add85bba380d09d123b2faf523d3e615952c21633cc0c59293c3998670aeb653",
+      "size": 5567
     },
     {
       "path": "src/green_path_dpp/cone.py",
@@ -82,12 +82,12 @@
     },
     {
       "path": "src/green_path_dpp/dpp.py",
-      "sha256": "6c20dbb84b539675abf439dfa12bf11ed8bd21826fbffa112e5bbe4f32b0adf8",
-      "size": 24098
+      "sha256": "b7769862a625251cd37b106bdb6ecfd9c85463ac54202185a8f27b1370103025",
+      "size": 24169
     },
     {
       "path": "src/green_path_dpp/kernel.py",
-      "sha256": "815023edc7bc5b523cc454ea18a86c0354bfeb1a94f9845ad298108b79dfa001",
+      "sha256": "d9ca9a12117b6c348c73037251fdf70ce16b6b01a08e58cd49c3438194a764aa",
       "size": 5687
     },
     {

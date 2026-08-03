@@ -5,7 +5,12 @@ type: software
 authors:
   - family-names: Councilman
     given-names: J.
+    orcid: "https://orcid.org/0009-0003-6265-5168"
 version: "0.1.0"
+date-released: "2026-08-03"
+doi: "10.5281/zenodo.21778518"
+repository-code: "https://github.com/toxic2040/green-path-dpp"
+url: "https://doi.org/10.5281/zenodo.21778518"
 license: MIT
 keywords:
   - determinantal point process

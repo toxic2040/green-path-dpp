@@ -96,7 +96,7 @@ def green_laplacian(n: int, parity: int) -> tuple[tuple[int, ...], tuple[int, ..
 
 
 def _continuant_coefficients(diag: Sequence[int], off: Sequence[int], limit: int) -> list[int]:
-    """Coefficients of ``det(L + y I)`` in ``y``, truncated at ``limit``.
+    """Coefficients of ``det(Q + y I)`` in ``y``, truncated at ``limit``.
 
     ``D_i = (d_i + y) D_{i-1} - e_{i-1}^2 D_{i-2}`` with integer arithmetic only.
     """

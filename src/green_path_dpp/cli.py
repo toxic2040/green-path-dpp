@@ -42,20 +42,22 @@ def main() -> None:
     certify_parser.add_argument("--x", required=True)
     certify_parser.add_argument("--n", required=True, type=int)
 
-    sample_parser = commands.add_parser("sample", help="sample the DPP y B_n")
+    sample_parser = commands.add_parser(
+        "sample", help="sample the DPP with L-ensemble matrix y B_n"
+    )
     sample_parser.add_argument("--x", required=True)
     sample_parser.add_argument("--n", required=True, type=int)
     sample_parser.add_argument("--seed", type=int, default=0)
 
     sample_k_parser = commands.add_parser(
-        "sample-k", help="sample the fixed-cardinality DPP induced by B_n"
+        "sample-k", help="sample the fixed-cardinality DPP induced by base matrix B_n"
     )
     sample_k_parser.add_argument("--n", required=True, type=int)
     sample_k_parser.add_argument("--k", required=True, type=int)
     sample_k_parser.add_argument("--seed", type=int, default=0)
 
     cardinality_parser = commands.add_parser(
-        "cardinality", help="compute the exact size law of the DPP y B_n"
+        "cardinality", help="compute the exact size law for L-ensemble matrix y B_n"
     )
     cardinality_parser.add_argument("--x", required=True)
     cardinality_parser.add_argument("--n", required=True, type=int)

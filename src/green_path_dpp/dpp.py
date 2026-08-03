@@ -244,7 +244,7 @@ def _tridiagonal_inclusion_probabilities(
     off_diagonal: Sequence[Fraction],
     y: Fraction,
 ) -> tuple[Fraction, ...]:
-    """Diagonal of ``y (L+yI)^-1`` from leading and trailing continuants."""
+    """Diagonal of ``y (Q+yI)^-1`` from leading and trailing continuants."""
 
     size = len(diagonal)
     if size == 0:
@@ -266,11 +266,12 @@ def _tridiagonal_inclusion_probabilities(
 def min_kernel_inclusion_probabilities(
     tails: Iterable[RationalInput], y: RationalInput
 ) -> tuple[Fraction, ...]:
-    """Return every exact inclusion marginal for a rational min-kernel DPP.
+    """Return every exact inclusion marginal for a rational min-kernel L-ensemble.
 
-    The kernel is ``B[i,j]=s[max(i,j)]`` and the L-ensemble is ``yB``.  The
-    computation uses the tridiagonal inverse from :func:`min_kernel_laplacian`
-    and takes ``O(n)`` exact rational operations.
+    The base matrix is ``B[i,j]=s[max(i,j)]`` and the L-ensemble matrix is
+    ``yB``.  The computation uses the tridiagonal precision matrix
+    ``Q=B^-1`` from :func:`min_kernel_laplacian` and takes ``O(n)`` exact
+    rational operations.
     """
 
     values = _validated_min_kernel_tails(tails)
@@ -283,13 +284,13 @@ def min_kernel_inclusion_probabilities(
 def inclusion_probabilities(n: int, y: RationalInput) -> tuple[Fraction, ...]:
     """Return the exact marginals ``P(i in S)``, ``i = 0..n-1``, under ``y B_n``.
 
-    The DPP marginal kernel is ``K = yB(I+yB)^{-1}``.  Writing ``L = B^{-1}``
+    The DPP marginal kernel is ``K = yB(I+yB)^{-1}``.  Writing ``Q = B^{-1}``
     (integral and tridiagonal, see :func:`green_laplacian`) and using
-    ``I + yB = B(L + yI)``,
+    ``I + yB = B(Q + yI)``,
 
-        K = I - (I + yB)^{-1} = I - (L + yI)^{-1} L = y (L + yI)^{-1},
+        K = I - (I + yB)^{-1} = I - (Q + yI)^{-1} Q = y (Q + yI)^{-1},
 
-    so ``P(i in S) = y [(L + yI)^{-1}]_{ii}`` and ``B`` never has to be formed
+    so ``P(i in S) = y [(Q + yI)^{-1}]_{ii}`` and ``B`` never has to be formed
     or inverted.  Every diagonal entry follows from two continuant
     recurrences: ``Theta`` forward over leading principal minors and ``Phi``
     backward over trailing ones.  With ``y = p/q`` the recurrences are
@@ -351,8 +352,8 @@ def _truncated_convolution(
 def path_dpp_cardinality_weights(n: int, max_size: int | None = None) -> tuple[Fraction, ...]:
     """Return the cardinality coefficients of ``det(I+y B_n)`` exactly.
 
-    Computed as ``det(L + y I) / det(L)`` where ``L`` is the integral
-    tridiagonal inverse from :func:`green_laplacian` and ``det(L) = (n!)^2``.
+    Computed as ``det(Q + y I) / det(Q)`` where ``Q`` is the integral
+    tridiagonal inverse from :func:`green_laplacian` and ``det(Q) = (n!)^2``.
     The recurrence therefore runs entirely in ``int``; the single rational
     division happens once, at the end.  The operation count is ``O(nk)``.
     This counts arithmetic operations, not the growing bit cost of the exact
@@ -613,7 +614,7 @@ def sample_min_kernel_k_dpp(
 
 
 def sample_path_k_dpp(n: int, k: int, rng: IntegerRng | None = None) -> KDppSample:
-    """Sample the size-k DPP induced by ``B_n`` in O(nk) exact steps.
+    """Sample the size-k DPP induced by base matrix ``B_n`` in O(nk) exact steps.
 
     Conditioning the L-ensemble ``y B_n`` on cardinality k cancels the common
     factor ``y**k``, so the returned law is independent of positive activity.
@@ -671,7 +672,7 @@ class DppSample:
 
 
 def sample_path_dpp(n: int, y: RationalInput, rng: IntegerRng | None = None) -> DppSample:
-    """Sample the DPP L-ensemble y B_n in O(n) exact rational steps."""
+    """Sample the DPP with L-ensemble matrix ``y B_n`` in O(n) exact rational steps."""
 
     _require_dimension(n)
     y_value = as_fraction(y)

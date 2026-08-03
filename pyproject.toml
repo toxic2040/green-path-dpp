@@ -33,6 +33,10 @@ classifiers = [
 ]
 dependencies = []
 
+[project.urls]
+Archive = "https://doi.org/10.5281/zenodo.21778518"
+Source = "https://github.com/toxic2040/green-path-dpp"
+
 [project.scripts]
 green-path-dpp = "green_path_dpp.cli:main"
 delannoy-cone = "green_path_dpp.cone:main"

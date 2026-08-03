@@ -1,13 +1,15 @@
 # Green-path DPP
 
-The kernel is dense. The computation is a path.
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21778518.svg)](https://doi.org/10.5281/zenodo.21778518)
 
-`green-path-dpp` contains exact rational algorithms for determinantal point
-processes whose kernel has the form
+The L-ensemble matrix is dense. The computation is a path.
 
-\[
+`green-path-dpp` contains exact rational algorithms for finite determinantal
+point processes whose base L-ensemble matrix has the form
+
+$$
 B_{ij}=s_{\max(i,j)},\qquad s_0>s_1>\cdots>s_{n-1}>0.
-\]
+$$
 
 That small piece of structure is enough to avoid eigendecomposition and dense
 matrix inversion. It gives a product formula for every principal minor, a
@@ -24,7 +26,8 @@ min-kernel paths.
 - an `O(nk)` arithmetic-operation setup for an exact size-`k` sample;
 - prepared plans for drawing repeatedly without rebuilding that setup;
 - exact inclusion marginals in `O(n)` arithmetic operations;
-- an exact varying-cardinality sampler for the Delannoy path kernel;
+- an exact varying-cardinality sampler for the Delannoy Green-path
+  L-ensemble;
 - rational certificates for Delannoy values and intervals;
 - an audited two-node Green-kernel update;
 - a separate coefficient-cone certifier for one Delannoy four-corner
@@ -82,9 +85,9 @@ Once prepared, a draw scans the path once. The one-shot function
 For the Delannoy specialization, put `t = 2x + 1` and `y = t**2 - 1`. The
 package uses the exact identity
 
-\[
+$$
 \det(I+yB_n)=T(x,n)^2.
-\]
+$$
 
 The fixed-cardinality law is independent of the choice of positive `y`: after
 conditioning on `|S|=k`, the common factor `y**k` cancels.
@@ -146,6 +149,12 @@ algebra, not from rounding a tested range into a theorem.
 
 The derivation is in [docs/algorithm-note.md](docs/algorithm-note.md). The exact
 claim ledger is in [docs/CLAIM_BOUNDARY.md](docs/CLAIM_BOUNDARY.md).
+
+## Archive and citation
+
+Version 0.1.0 is archived at
+[doi:10.5281/zenodo.21778518](https://doi.org/10.5281/zenodo.21778518).
+Machine-readable citation metadata is in [CITATION.cff](CITATION.cff).
 
 ## License
 
