@@ -12,11 +12,22 @@ Taylor shifts, and targeted mutations.
 Run the complete set from the repository root:
 
 ```console
-PYTHONPATH=src python3.14t -m unittest discover -s tests -v
-PYTHONPATH=src python3.14t verification/verify_fixed_cardinality.py
-PYTHONPATH=src python3.14t verification/verify_cone.py
-ruff check .
-ruff format --check .
+python -m pip install -e '.[verify]'
+python verify_all.py
+```
+
+`verify_all.py` is the authoritative runner. It first checks the deterministic
+`RELEASE_MANIFEST.json`, then runs the unit suite, both replay programs, lint,
+and formatting with fixed commands and no quick or skip mode. The individual
+commands remain useful while developing:
+
+```console
+python scripts/build_release_manifest.py --check
+PYTHONPATH=src python -m unittest discover -s tests -v
+PYTHONPATH=src python verification/verify_fixed_cardinality.py
+PYTHONPATH=src python verification/verify_cone.py
+ruff check --no-cache .
+ruff format --check --no-cache .
 ```
 
 Reference run, 2026-08-03, `python3.14t`, one worker:

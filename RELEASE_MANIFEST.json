@@ -22,13 +22,13 @@
     },
     {
       "path": "MANIFEST.in",
-      "sha256": "14565135dde28d290c55fad13ffa999a9477397b8ab4fa37599738aec99497a0",
-      "size": 240
+      "sha256": "5fabb427cb75973eed0bdf439106982764b8dbbda80697eeccc43d558f138ccf",
+      "size": 262
     },
     {
       "path": "README.md",
-      "sha256": "93c1e8fc472b4852f73a817162262b892394312ee13eb0c820b2aae624a56ed6",
-      "size": 5250
+      "sha256": "8554ffc37a97597755d3d95e7dfa95ec621414fbe4e7a83a2b703b45f8daf29e",
+      "size": 5499
     },
     {
       "path": "docs/CLAIM_BOUNDARY.md",
@@ -42,8 +42,8 @@
     },
     {
       "path": "pyproject.toml",
-      "sha256": "0f9f7ffa9ff1b9268e4768c54709557b71dd7e41bcf72ccd2ddfb6f87a9f5971",
-      "size": 1418
+      "sha256": "1bb4bf80de9ffa6c7e0b03396aaf113b6074bda041a81c448ce9d449be893b20",
+      "size": 1477
     },
     {
       "path": "scripts/build_release_manifest.py",
@@ -112,8 +112,8 @@
     },
     {
       "path": "verification/README.md",
-      "sha256": "10306385f9dc0c6b60c0ca37e33c3c141ac4ba3ec33e01f1ffd5ab198c4701de",
-      "size": 1470
+      "sha256": "653c1ff3aa8b0a85de4eef32aa695673fd35009c91be294569ed6c727d808493",
+      "size": 1877
     },
     {
       "path": "verification/verify_cone.py",
@@ -124,6 +124,11 @@
       "path": "verification/verify_fixed_cardinality.py",
       "sha256": "6ecb22c33edae640faad7fc9c8f814867ec5ca9433b60d76d6606038af75051f",
       "size": 12073
+    },
+    {
+      "path": "verify_all.py",
+      "sha256": "ed939109291bd358d402e79332c9b5e431feb34672ffc7d7e45353bcfa670efc",
+      "size": 2904
     }
   ],
   "format": "green-path-dpp-release-manifest-v1"

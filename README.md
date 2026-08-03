@@ -133,13 +133,18 @@ security claim.
 
 ## Verification
 
-From an installed checkout:
+Install the verification extra and run the one authoritative source-tree
+entry point:
 
 ```bash
-python -m unittest discover -s tests -v
-python verification/verify_fixed_cardinality.py
-python verification/verify_cone.py
+python -m pip install -e '.[verify]'
+python verify_all.py
 ```
+
+The runner checks `RELEASE_MANIFEST.json`, runs all 38 unit-test methods and
+both independent replay programs, then enforces Ruff lint and formatting. It
+has no quick or skip mode and exits nonzero on the first missing tool, timeout,
+or failed component.
 
 The tests compare the path formulas with exact subset enumeration, explicit
 matrix determinants and inverses, recurrence evaluations, sampler branch
