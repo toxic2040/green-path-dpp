@@ -1,0 +1,130 @@
+{
+  "files": [
+    {
+      "path": ".gitignore",
+      "sha256": "25612c6e2f53d2539a526dea3913a4337a453831a039c8a1479889b75e83b41c",
+      "size": 169
+    },
+    {
+      "path": "CITATION.cff",
+      "sha256": "c4602c2e0104fd3604a1800ca06a97f08db1b09c78e5120ac1ef160f98e85739",
+      "size": 425
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "e8dac1fffb3982c1e5531cdce0161ea14e27015bd810a2aede1b73533fa718ba",
+      "size": 1070
+    },
+    {
+      "path": "LICENSE-CC-BY-4.0",
+      "sha256": "7ababe35116b8996457b33a776296a8602004f025939c43faa2f0307dcb856c3",
+      "size": 418
+    },
+    {
+      "path": "MANIFEST.in",
+      "sha256": "14565135dde28d290c55fad13ffa999a9477397b8ab4fa37599738aec99497a0",
+      "size": 240
+    },
+    {
+      "path": "README.md",
+      "sha256": "bd385b2c4e6b39d021063ca3e7355fd23be355da95db6dfc7399fb47927f8565",
+      "size": 4897
+    },
+    {
+      "path": "docs/CLAIM_BOUNDARY.md",
+      "sha256": "0073088e243c6ebf0746bcda0772a4a0eb2ab4c990fd11062a6975fff22ff167",
+      "size": 4338
+    },
+    {
+      "path": "docs/algorithm-note.md",
+      "sha256": "ef7cc59059802914b438133a7791f574db48886a381319ccaee9ced6df3c65ee",
+      "size": 13145
+    },
+    {
+      "path": "pyproject.toml",
+      "sha256": "db68a70430fd39c9d6836b0fc592456a3a4b548d98db63891e793e9d4fef7e74",
+      "size": 1295
+    },
+    {
+      "path": "scripts/build_release_manifest.py",
+      "sha256": "f1371fc56be4bb9969aae9c796e8af02724c1dead954377fb2920b29fb2d02bb",
+      "size": 3569
+    },
+    {
+      "path": "src/green_path_dpp/__init__.py",
+      "sha256": "252cec7dcd66570ff16422b3e2893a059bf6ffd8063eb85a0f0a6baaaf0c1fac",
+      "size": 2840
+    },
+    {
+      "path": "src/green_path_dpp/__main__.py",
+      "sha256": "a4ec6364635b83f44dc9a35ecbc11431f203f838213c620c70cfb60d440c8e76",
+      "size": 134
+    },
+    {
+      "path": "src/green_path_dpp/_rationals.py",
+      "sha256": "08361e0ce0afc9b1713d026bbeded5df3c4ce86eb49b3cb97e125bcc21536063",
+      "size": 1505
+    },
+    {
+      "path": "src/green_path_dpp/certify.py",
+      "sha256": "7c796351626c05e05fb1e312f59dbe39ce8cae1ccc43bf7d51645d5879dccb82",
+      "size": 5223
+    },
+    {
+      "path": "src/green_path_dpp/cli.py",
+      "sha256": "f5c3ec7fb77e767d893d3f47b4cf273b5f0256070502109b0c9766c87739afdf",
+      "size": 5507
+    },
+    {
+      "path": "src/green_path_dpp/cone.py",
+      "sha256": "faaa671a8d340b3598ab306bd11a1d304c97b1e1a51e6575a088db438b037f67",
+      "size": 34835
+    },
+    {
+      "path": "src/green_path_dpp/dpp.py",
+      "sha256": "6c20dbb84b539675abf439dfa12bf11ed8bd21826fbffa112e5bbe4f32b0adf8",
+      "size": 24098
+    },
+    {
+      "path": "src/green_path_dpp/kernel.py",
+      "sha256": "815023edc7bc5b523cc454ea18a86c0354bfeb1a94f9845ad298108b79dfa001",
+      "size": 5687
+    },
+    {
+      "path": "src/green_path_dpp/network.py",
+      "sha256": "582d3923b73fdd2e3741728113621595d2be4ad118c23ecbf1ef0b7eac91e9f9",
+      "size": 6523
+    },
+    {
+      "path": "tests/test_delannoy_kernel.py",
+      "sha256": "1eda1871c9859807726ec98b5e12a8316b95dc2fdadf872e982c9a47a17fb659",
+      "size": 12977
+    },
+    {
+      "path": "tests/test_exact_additions.py",
+      "sha256": "279129cdc1efa739f087f77970de77313d4b130f6a43e69176730fd1c1064b50",
+      "size": 13725
+    },
+    {
+      "path": "tests/test_marginals_and_prepared.py",
+      "sha256": "f5d9bf7ef0c8821c8a88de11f7c3eb7fe69643d8d8d35e239293c84c70e76cd5",
+      "size": 9365
+    },
+    {
+      "path": "verification/README.md",
+      "sha256": "10306385f9dc0c6b60c0ca37e33c3c141ac4ba3ec33e01f1ffd5ab198c4701de",
+      "size": 1470
+    },
+    {
+      "path": "verification/verify_cone.py",
+      "sha256": "8b639ded941e9a1e57b73a2c0b89d9a77ae8c5c83fd3343232c5eba980df544c",
+      "size": 17217
+    },
+    {
+      "path": "verification/verify_fixed_cardinality.py",
+      "sha256": "6ecb22c33edae640faad7fc9c8f814867ec5ca9433b60d76d6606038af75051f",
+      "size": 12073
+    }
+  ],
+  "format": "green-path-dpp-release-manifest-v1"
+}

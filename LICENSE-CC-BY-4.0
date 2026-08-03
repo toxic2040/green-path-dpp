@@ -1,0 +1,9 @@
+README.md, the prose documents under docs/, RELEASE_MANIFEST.json, and non-code
+verification records are licensed under the Creative Commons Attribution 4.0
+International License (CC-BY-4.0).
+
+Full text: https://creativecommons.org/licenses/by/4.0/
+
+All Python source files, including those under src/, scripts/, tests/, and
+verification/, are licensed under the MIT License in LICENSE unless a file
+states otherwise.
