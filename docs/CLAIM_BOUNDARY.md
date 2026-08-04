@@ -18,8 +18,27 @@ positive rational tail sequence `s_0 > ... > s_(n-1) > 0`:
 - the two-continuant formula returns every one-point marginal in `O(n)` exact
   arithmetic operations.
 
-These are mathematical derivations in ordinary algebra. They have not been
-formalized in a proof assistant.
+These are mathematical derivations in ordinary algebra. Most have not been
+formalized in a proof assistant; the exceptions, as of 2026-08-03, are recorded
+here so this boundary does not read stronger than it is.
+
+A separate local Lean 4 development (`repos/DelannoyTP2`, local-only, no remote)
+formalizes part of the algebraic spine above, with zero `sorry`:
+
+- the principal-minor statement — *each principal minor has the displayed
+  adjacent-difference product* — is proved **in the stated generality**, over an
+  arbitrary strictly decreasing positive tail sequence
+  (`Green.minKernel_principal_minor`, `Green.minKernel_principal_minor_pos`);
+- positive definiteness and the tridiagonal grounded-path inverse are proved
+  **only at the Delannoy specialization**, not for a general tail sequence
+  (`Green.matrixA_posDef`, `Green.matrixA_mul_matrixG`,
+  `Green.matrixB_eq_matrixG`);
+- the cardinality recurrence, the backward branch probabilities, the
+  prepare-once invariance, and the two-continuant marginal formula are **not
+  formalized**.
+
+Nothing above changes what this repository's own test suite and verification
+scripts establish, which is stated in the next section.
 
 ## Implementation statements
 
