@@ -7,6 +7,21 @@ incremental network update.  Every decision path uses integers and
 """
 
 from ._rationals import IntegerRng, Matrix, RationalInput, as_fraction, fraction_text
+from .bridge import (
+    BridgeKDppPlan,
+    BridgeKDppSample,
+    RegularBridgeGapMoments,
+    bridge_k_inclusion_probabilities,
+    bridge_kernel,
+    bridge_subset_weight,
+    prepare_bridge_k_dpp,
+    regular_bridge_gap_moments,
+    regular_bridge_k_inclusion_probabilities,
+    regular_bridge_k_partition,
+    sample_bridge_k_dpp,
+    sample_prepared_bridge_k_dpp,
+    sample_regular_bridge_k_dpp,
+)
 from .certify import (
     DelannoyCertificate,
     IntervalCertificate,
@@ -56,7 +71,7 @@ from .network import (
     seed_incremental_network,
 )
 
-__version__ = "0.1.0"
+__version__ = "0.2.0.dev0"
 
 __all__ = [
     "__version__",
@@ -65,6 +80,19 @@ __all__ = [
     "IntegerRng",
     "as_fraction",
     "fraction_text",
+    "BridgeKDppPlan",
+    "BridgeKDppSample",
+    "RegularBridgeGapMoments",
+    "bridge_kernel",
+    "bridge_subset_weight",
+    "prepare_bridge_k_dpp",
+    "sample_prepared_bridge_k_dpp",
+    "sample_bridge_k_dpp",
+    "bridge_k_inclusion_probabilities",
+    "regular_bridge_k_partition",
+    "regular_bridge_k_inclusion_probabilities",
+    "regular_bridge_gap_moments",
+    "sample_regular_bridge_k_dpp",
     "delannoy_t",
     "RatioCertificate",
     "DelannoyCertificate",

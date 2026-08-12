@@ -7,8 +7,8 @@
     },
     {
       "path": "CITATION.cff",
-      "sha256": "6b44c9aa2e89cb3770df02b1278e76d34b897d68c66bbc90888c7f0d6b654ff0",
-      "size": 645
+      "sha256": "875a131be786b174cb1aaad1121eba99d96eea9372445f6582812dff44a66332",
+      "size": 544
     },
     {
       "path": "LICENSE",
@@ -22,38 +22,58 @@
     },
     {
       "path": "MANIFEST.in",
-      "sha256": "5fabb427cb75973eed0bdf439106982764b8dbbda80697eeccc43d558f138ccf",
-      "size": 262
+      "sha256": "3c796cbe2959fcc42f4fed111b76032d65e95c2051d75aeb6464c5695203df47",
+      "size": 306
     },
     {
       "path": "README.md",
-      "sha256": "8554ffc37a97597755d3d95e7dfa95ec621414fbe4e7a83a2b703b45f8daf29e",
-      "size": 5499
+      "sha256": "7cc23acf60b8d4c9c80f308afe42cce349ad9373ff2117d320d2a842e092cc4c",
+      "size": 7066
     },
     {
       "path": "docs/CLAIM_BOUNDARY.md",
-      "sha256": "0073088e243c6ebf0746bcda0772a4a0eb2ab4c990fd11062a6975fff22ff167",
-      "size": 4338
+      "sha256": "98fd4cdb591b88837d6fab551a352887118408d1a46a0bc3ce10bdbd610bb87c",
+      "size": 6946
     },
     {
       "path": "docs/algorithm-note.md",
-      "sha256": "4382b852ceadca2c0f99a2d5d66a427387d291586172342874407048d1f48984",
-      "size": 13919
+      "sha256": "900ea7acf6e3ba452ca28f92949e79ff66baab5ca773084d758330c3936e389d",
+      "size": 13941
+    },
+    {
+      "path": "docs/bridge-checkpoint-design.md",
+      "sha256": "c6aff037bc8476056233f15974f6d439c512496f39118af3e9d3a9e6aad196a8",
+      "size": 6587
     },
     {
       "path": "pyproject.toml",
-      "sha256": "1bb4bf80de9ffa6c7e0b03396aaf113b6074bda041a81c448ce9d449be893b20",
-      "size": 1477
+      "sha256": "fd2cd96db04396e90ef3067f4654c92b6137be8cd73d42cf2ef5a3ea1b6fb7da",
+      "size": 1496
+    },
+    {
+      "path": "research/README.md",
+      "sha256": "576aa1829e7bd0e9ed16873e3279a797866f9d87659e50fb1b3967d6291d1183",
+      "size": 2387
+    },
+    {
+      "path": "research/bart_checkpoint_benchmark_v1.json",
+      "sha256": "d7cc7c7503b88d53b590a215c2a9b4aece8d96922cf1d49c5dbc8ddfdec32950",
+      "size": 10995
+    },
+    {
+      "path": "research/benchmark_bart_checkpoints.py",
+      "sha256": "9cfe312f1863064fbb55492cf09604f409e4cc86ff90ff6fbdc6f04448784bc4",
+      "size": 7722
     },
     {
       "path": "scripts/build_release_manifest.py",
-      "sha256": "f1371fc56be4bb9969aae9c796e8af02724c1dead954377fb2920b29fb2d02bb",
-      "size": 3569
+      "sha256": "97b87652d28f0c0be21fdd34c568778774b00478670e4a852f26569e31b59225",
+      "size": 3599
     },
     {
       "path": "src/green_path_dpp/__init__.py",
-      "sha256": "252cec7dcd66570ff16422b3e2893a059bf6ffd8063eb85a0f0a6baaaf0c1fac",
-      "size": 2840
+      "sha256": "110371017b9f90fc6231359402ae406e0461d3c07ba581bce9ce18256abfa85d",
+      "size": 3659
     },
     {
       "path": "src/green_path_dpp/__main__.py",
@@ -66,14 +86,19 @@
       "size": 1505
     },
     {
+      "path": "src/green_path_dpp/bridge.py",
+      "sha256": "8235f16e0eb1df939c0b3ab44e144cc659934889c18802a0a2ebb3352662c57d",
+      "size": 12122
+    },
+    {
       "path": "src/green_path_dpp/certify.py",
       "sha256": "7c796351626c05e05fb1e312f59dbe39ce8cae1ccc43bf7d51645d5879dccb82",
       "size": 5223
     },
     {
       "path": "src/green_path_dpp/cli.py",
-      "sha256": "add85bba380d09d123b2faf523d3e615952c21633cc0c59293c3998670aeb653",
-      "size": 5567
+      "sha256": "78aa7c08224826140f99f8575d551b48e7417f67a5ec7c6e53beaf37afb49f65",
+      "size": 7803
     },
     {
       "path": "src/green_path_dpp/cone.py",
@@ -96,6 +121,11 @@
       "size": 6523
     },
     {
+      "path": "tests/test_bridge.py",
+      "sha256": "01e0c9c60ba90983cb2dd6e2c12921369749d958b3cb31b6f4019ffbd2343004",
+      "size": 7612
+    },
+    {
       "path": "tests/test_delannoy_kernel.py",
       "sha256": "1eda1871c9859807726ec98b5e12a8316b95dc2fdadf872e982c9a47a17fb659",
       "size": 12977
@@ -111,9 +141,24 @@
       "size": 9365
     },
     {
+      "path": "tests/test_release_manifest.py",
+      "sha256": "da1375583afcbfb5b9a98d61cfe463a095383439301d1aa0266703c7a1ca8f39",
+      "size": 1972
+    },
+    {
       "path": "verification/README.md",
-      "sha256": "653c1ff3aa8b0a85de4eef32aa695673fd35009c91be294569ed6c727d808493",
-      "size": 1877
+      "sha256": "dd369986a7a7fce0cf4b3e01e0827b0f65cc41baabebb68021b711be61536781",
+      "size": 2587
+    },
+    {
+      "path": "verification/verify_bart_benchmark.py",
+      "sha256": "3a1572f87b651e1787cbff7c0592cf2034d374aa182ee0821a611aace46ef7ee",
+      "size": 8152
+    },
+    {
+      "path": "verification/verify_bridge.py",
+      "sha256": "0aba71488be7b8f100ccad0dad15d4c8232e07d07e95c67fb6f0570acdee3e69",
+      "size": 15741
     },
     {
       "path": "verification/verify_cone.py",
@@ -127,8 +172,8 @@
     },
     {
       "path": "verify_all.py",
-      "sha256": "ed939109291bd358d402e79332c9b5e431feb34672ffc7d7e45353bcfa670efc",
-      "size": 2904
+      "sha256": "25da9242c7d7bf6d9472948f7d345b3f16e8b30e07f9e2e735f083a5fd5ca329",
+      "size": 3174
     }
   ],
   "format": "green-path-dpp-release-manifest-v1"

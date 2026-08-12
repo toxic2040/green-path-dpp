@@ -7,6 +7,11 @@ import json
 import random
 
 from ._rationals import as_fraction, fraction_text
+from .bridge import (
+    regular_bridge_gap_moments,
+    regular_bridge_k_inclusion_probabilities,
+    sample_regular_bridge_k_dpp,
+)
 from .certify import DelannoyCertificate, certify_delannoy
 from .dpp import (
     inclusion_probabilities,
@@ -68,12 +73,55 @@ def main() -> None:
     marginal_parser.add_argument("--x", required=True)
     marginal_parser.add_argument("--n", required=True, type=int)
 
+    bridge_sample_parser = commands.add_parser(
+        "bridge-sample",
+        help="sample a fixed checkpoint budget from the regular two-boundary Green kernel",
+    )
+    bridge_sample_parser.add_argument("--n", required=True, type=int)
+    bridge_sample_parser.add_argument("--k", required=True, type=int)
+    bridge_sample_parser.add_argument("--seed", type=int, default=0)
+
+    bridge_marginal_parser = commands.add_parser(
+        "bridge-marginals",
+        help="compute exact checkpoint exposures and gap moments on a regular grid",
+    )
+    bridge_marginal_parser.add_argument("--n", required=True, type=int)
+    bridge_marginal_parser.add_argument("--k", required=True, type=int)
+
     grow_parser = commands.add_parser("grow", help="replay signed network updates")
     grow_parser.add_argument("--x", required=True)
     grow_parser.add_argument("--n", required=True, type=int)
 
     args = parser.parse_args()
-    if args.command == "sample-k":
+    if args.command == "bridge-sample":
+        sample = sample_regular_bridge_k_dpp(args.n, args.k, random.Random(args.seed))
+        payload = {
+            "algorithm": "polya_bridge_k_dpp",
+            "n": sample.n,
+            "k": sample.k,
+            "horizon": sample.n + 1,
+            "subset": list(sample.subset),
+            "checkpoints": [fraction_text(value) for value in sample.checkpoints],
+            "gaps": [fraction_text(value) for value in sample.gaps],
+            "weight": fraction_text(sample.weight),
+            "partition": fraction_text(sample.partition),
+            "probability": fraction_text(sample.probability),
+        }
+    elif args.command == "bridge-marginals":
+        probabilities = regular_bridge_k_inclusion_probabilities(args.n, args.k)
+        moments = regular_bridge_gap_moments(args.n, args.k)
+        payload = {
+            "algorithm": "polya_bridge_k_dpp_marginals",
+            "n": args.n,
+            "k": args.k,
+            "probabilities": [fraction_text(value) for value in probabilities],
+            "probability_sum": fraction_text(sum(probabilities)),
+            "gap_mean": fraction_text(moments.mean),
+            "gap_variance": fraction_text(moments.variance),
+            "uniform_gap_variance": fraction_text(moments.uniform_variance),
+            "gap_variance_reduction": fraction_text(moments.variance_reduction),
+        }
+    elif args.command == "sample-k":
         sample = sample_path_k_dpp(args.n, args.k, random.Random(args.seed))
         payload = {
             "algorithm": "path_k_dpp_sampler",

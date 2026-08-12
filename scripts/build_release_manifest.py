@@ -20,6 +20,7 @@ EXCLUDED_DIR_NAMES = {
     ".pytest_cache",
     ".ruff_cache",
     ".tox",
+    ".worktrees",
     ".eggs",
     "__pycache__",
     "build",
@@ -30,6 +31,7 @@ EXCLUDED_DIR_NAMES = {
 EXCLUDED_FILE_NAMES = {
     ".coverage",
     ".DS_Store",
+    ".git",
     "RELEASE_MANIFEST.json",
     "Thumbs.db",
 }

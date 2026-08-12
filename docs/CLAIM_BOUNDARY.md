@@ -52,6 +52,37 @@ A passing finite gate supports the implementation. It is not reported as an
 all-size computational census. A failed gate blocks a release; it does not by
 itself refute the algebra until the source of the mismatch is located.
 
+## Two-boundary checkpoint scope
+
+For rational points `0 < t_1 < ... < t_n < T`, the Brownian-bridge matrix
+
+`G[i,j] = min(t_i,t_j) - t_i*t_j/T`
+
+is positive definite and has the principal-minor gap product stated in
+`bridge-checkpoint-design.md`. That identity gives:
+
+- an `O(nk)` exact-arithmetic preparation and backward sampler on an arbitrary
+  ordered rational grid;
+- every fixed-budget singleton inclusion probability in `O(nk)` exact
+  arithmetic operations;
+- on the regular grid, the exact symmetric Dirichlet--multinomial gap law with
+  parameter two;
+- a direct `O(n+k)` integer Pólya-urn draw, a binomial normalizer, and closed
+  singleton marginals; and
+- the stated one-gap variance reduction against a uniform size-`k` subset,
+  strict only when `k > 0` and `n-k > 1`.
+
+These are ordinary algebraic derivations. They have not been formalized in a
+proof assistant. The independent replay verifies finite rational grids,
+complete small Pólya decision trees, and targeted mutations; those finite
+gates support the implementation rather than replacing the derivation.
+
+The Brownian-bridge kernel, k-DPPs, Pólya urns, determinant-based experimental
+design, and balanced-grid optimum are established prior art. Targeted searches
+did not locate their exact composition used here, but that is not a novelty
+proof. The application assumes that a Brownian-bridge prior is appropriate for
+the bounded route or interval.
+
 ## Delannoy scope
 
 For the particular tails returned by `green_tails(n)`, the package uses these
@@ -113,6 +144,8 @@ received a cryptographic security audit and makes no cryptographic claim.
 This release does not claim:
 
 - a new general definition of a DPP;
+- a new Brownian-bridge or Green kernel;
+- the first exact fixed-cardinality forest-root sampler;
 - a universal eigendecomposition-free method for arbitrary dense kernels;
 - a universal Delannoy equal-product theorem;
 - formal verification of the Python runtime or source;

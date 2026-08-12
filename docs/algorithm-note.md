@@ -1,6 +1,6 @@
 # Exact determinantal sampling on a grounded path
 
-*Algorithms and verification for `green-path-dpp` 0.1.0*
+*Core algorithms from archived `green-path-dpp` 0.1.0, retained in 0.2.0.dev0*
 
 J. Councilman · [ORCID 0009-0003-6265-5168](https://orcid.org/0009-0003-6265-5168) · 3 August 2026
 

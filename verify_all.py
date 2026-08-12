@@ -36,6 +36,14 @@ def components(ruff: str) -> tuple[tuple[str, tuple[str, ...]], ...]:
             (python, "-B", str(ROOT / "verification" / "verify_fixed_cardinality.py")),
         ),
         (
+            "bridge replay",
+            (python, "-B", str(ROOT / "verification" / "verify_bridge.py")),
+        ),
+        (
+            "BART benchmark replay",
+            (python, "-B", str(ROOT / "verification" / "verify_bart_benchmark.py")),
+        ),
+        (
             "cone replay",
             (python, "-B", str(ROOT / "verification" / "verify_cone.py")),
         ),

@@ -1,6 +1,6 @@
 # Green-path DPP
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21778518.svg)](https://doi.org/10.5281/zenodo.21778518)
+[![v0.1 DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21778518.svg)](https://doi.org/10.5281/zenodo.21778518)
 
 The L-ensemble matrix is dense. The computation is a path.
 
@@ -20,12 +20,20 @@ The package also carries one concrete application: the Green kernel attached
 to the Delannoy recurrence. Its even and odd indices form two disjoint
 min-kernel paths.
 
+The unreleased 0.2.0.dev0 development branch adds a two-boundary application:
+exact fixed-budget checkpoint designs from the Brownian-bridge Green kernel.
+On a regular grid its gap law collapses to a symmetric Pólya urn, giving a
+direct integer sampler and closed inclusion probabilities.
+
 ## What is here
 
 - exact principal-minor and cardinality weights for rational min kernels;
 - an `O(nk)` arithmetic-operation setup for an exact size-`k` sample;
 - prepared plans for drawing repeatedly without rebuilding that setup;
 - exact inclusion marginals in `O(n)` arithmetic operations;
+- exact two-boundary checkpoint sampling and fixed-budget marginals on any
+  ordered rational grid;
+- a direct `O(n+k)` Pólya-urn sampler on a regular checkpoint grid;
 - an exact varying-cardinality sampler for the Delannoy Green-path
   L-ensemble;
 - rational certificates for Delannoy values and intervals;
@@ -80,6 +88,39 @@ Preparing costs `O(nk)` exact rational operations and stores `O(nk)` values.
 Once prepared, a draw scans the path once. The one-shot function
 `sample_min_kernel_k_dpp` simply prepares and draws.
 
+## A two-boundary checkpoint design
+
+When both route endpoints are fixed, the Brownian-bridge Green matrix is
+
+$$
+G_{ij}=\min(t_i,t_j)-\frac{t_it_j}{T},
+\qquad 0<t_1<\cdots<t_n<T.
+$$
+
+The arbitrary-grid API prepares an exact size-`k` sampler in `O(nk)` rational
+operations and returns every fixed-budget inclusion probability in the same
+bound. On the regular grid `1,...,n`, a Pólya urn draws directly in `O(n+k)`
+integer operations.
+
+```python
+import random
+
+from green_path_dpp import (
+    regular_bridge_k_inclusion_probabilities,
+    sample_regular_bridge_k_dpp,
+)
+
+sample = sample_regular_bridge_k_dpp(n=20, k=5, rng=random.Random(7))
+marginals = regular_bridge_k_inclusion_probabilities(n=20, k=5)
+
+print(sample.checkpoints, sample.gaps, sample.probability)
+print(marginals, sum(marginals))
+```
+
+Every sample reports its exact gap-product determinant, normalizer, and
+probability. The derivation and prior-art boundary are in
+[docs/bridge-checkpoint-design.md](docs/bridge-checkpoint-design.md).
+
 ## The Delannoy path
 
 For the Delannoy specialization, put `t = 2x + 1` and `y = t**2 - 1`. The
@@ -116,6 +157,8 @@ The command line emits JSON records:
 green-path-dpp certify --x 1/2 --n 12
 green-path-dpp sample-k --n 20 --k 5 --seed 7
 green-path-dpp marginals --x 1/2 --n 20
+green-path-dpp bridge-sample --n 20 --k 5 --seed 7
+green-path-dpp bridge-marginals --n 20 --k 5
 delannoy-cone certify --a 6 --b 2 --c 4 --d 3
 ```
 
@@ -141,8 +184,8 @@ python -m pip install -e '.[verify]'
 python verify_all.py
 ```
 
-The runner checks `RELEASE_MANIFEST.json`, runs all 38 unit-test methods and
-both independent replay programs, then enforces Ruff lint and formatting. It
+The runner checks `RELEASE_MANIFEST.json`, runs all 47 unit-test methods and
+four independent replay programs, then enforces Ruff lint and formatting. It
 has no quick or skip mode and exits nonzero on the first missing tool, timeout,
 or failed component.
 
