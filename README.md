@@ -14,7 +14,7 @@ $$
 That small piece of structure is enough to avoid eigendecomposition and dense
 matrix inversion. It gives a product formula for every principal minor, a
 tridiagonal inverse, an exact fixed-cardinality sampler, and all one-point
-marginals.
+marginals for the unconditioned L-ensemble.
 
 The package also carries one concrete application: the Green kernel attached
 to the Delannoy recurrence. Its even and odd indices form two disjoint
@@ -25,7 +25,8 @@ min-kernel paths.
 - exact principal-minor and cardinality weights for rational min kernels;
 - an `O(nk)` arithmetic-operation setup for an exact size-`k` sample;
 - prepared plans for drawing repeatedly without rebuilding that setup;
-- exact inclusion marginals in `O(n)` arithmetic operations;
+- exact unconditioned L-ensemble inclusion marginals in `O(n)` arithmetic
+  operations;
 - an exact varying-cardinality sampler for the Delannoy Green-path
   L-ensemble;
 - rational certificates for Delannoy values and intervals;
@@ -141,7 +142,7 @@ python -m pip install -e '.[verify]'
 python verify_all.py
 ```
 
-The runner checks `RELEASE_MANIFEST.json`, runs all 38 unit-test methods and
+The runner checks `RELEASE_MANIFEST.json`, runs all 39 unit-test methods and
 both independent replay programs, then enforces Ruff lint and formatting. It
 has no quick or skip mode and exits nonzero on the first missing tool, timeout,
 or failed component.
@@ -154,6 +155,17 @@ algebra, not from rounding a tested range into a theorem.
 
 The derivation is in [docs/algorithm-note.md](docs/algorithm-note.md). The exact
 claim ledger is in [docs/CLAIM_BOUNDARY.md](docs/CLAIM_BOUNDARY.md).
+
+To rebuild the seven-page algorithm note, install Pandoc and LuaLaTeX, then
+run:
+
+```bash
+./scripts/build_algorithm_note_pdf.sh
+```
+
+The PDF is written to `build/algorithm-note.pdf`. Pass another path as the
+first argument if needed. The script fixes the source epoch and TeX date
+controls so repeated builds are byte-identical.
 
 ## Archive and citation
 

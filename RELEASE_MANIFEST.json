@@ -22,23 +22,23 @@
     },
     {
       "path": "MANIFEST.in",
-      "sha256": "5fabb427cb75973eed0bdf439106982764b8dbbda80697eeccc43d558f138ccf",
-      "size": 262
+      "sha256": "16726ccc25653a636f464562497b10ccfca38de3da7773283fbd531022ac4f62",
+      "size": 273
     },
     {
       "path": "README.md",
-      "sha256": "8554ffc37a97597755d3d95e7dfa95ec621414fbe4e7a83a2b703b45f8daf29e",
-      "size": 5499
+      "sha256": "ebb6bd90c321057c34463b5a816011321275ebd22cee01b4f7bfd86ae5cc0a26",
+      "size": 5889
     },
     {
       "path": "docs/CLAIM_BOUNDARY.md",
-      "sha256": "0073088e243c6ebf0746bcda0772a4a0eb2ab4c990fd11062a6975fff22ff167",
-      "size": 4338
+      "sha256": "5e8e4a27ce266a34687985871ab733d2e9cd3913227bb53ac9788c37f1e9d2af",
+      "size": 5442
     },
     {
       "path": "docs/algorithm-note.md",
-      "sha256": "4382b852ceadca2c0f99a2d5d66a427387d291586172342874407048d1f48984",
-      "size": 13919
+      "sha256": "a6828d5d3da08fa3a6ce149b2739d475cd3b5bcf68fcdb65ba097403c60210e5",
+      "size": 14019
     },
     {
       "path": "pyproject.toml",
@@ -46,9 +46,19 @@
       "size": 1477
     },
     {
+      "path": "scripts/build_algorithm_note_pdf.sh",
+      "sha256": "115654d12f5dee8d1b7adf6bf70e2a32f4eede8e6e3fcbd8b0f07feb3d96ded0",
+      "size": 1279
+    },
+    {
       "path": "scripts/build_release_manifest.py",
-      "sha256": "f1371fc56be4bb9969aae9c796e8af02724c1dead954377fb2920b29fb2d02bb",
-      "size": 3569
+      "sha256": "97b87652d28f0c0be21fdd34c568778774b00478670e4a852f26569e31b59225",
+      "size": 3599
+    },
+    {
+      "path": "scripts/pdf-reproducibility.tex",
+      "sha256": "adb0f3f176ff78ff994d5af51b326d33b1364478f4d7e8d79ead0068628f8e79",
+      "size": 181
     },
     {
       "path": "src/green_path_dpp/__init__.py",
@@ -87,8 +97,8 @@
     },
     {
       "path": "src/green_path_dpp/kernel.py",
-      "sha256": "d9ca9a12117b6c348c73037251fdf70ce16b6b01a08e58cd49c3438194a764aa",
-      "size": 5687
+      "sha256": "c16ecd5e88f67b48661963710511eee693a7330ec71e2fca348912906d336729",
+      "size": 5690
     },
     {
       "path": "src/green_path_dpp/network.py",
@@ -109,6 +119,11 @@
       "path": "tests/test_marginals_and_prepared.py",
       "sha256": "f5d9bf7ef0c8821c8a88de11f7c3eb7fe69643d8d8d35e239293c84c70e76cd5",
       "size": 9365
+    },
+    {
+      "path": "tests/test_release_manifest.py",
+      "sha256": "78f108e35a7e227516393cf633864cdfab50e9ba3625687622cb151c591ad3c9",
+      "size": 1257
     },
     {
       "path": "verification/README.md",

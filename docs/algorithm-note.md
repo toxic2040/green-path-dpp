@@ -8,8 +8,8 @@ J. Councilman · [ORCID 0009-0003-6265-5168](https://orcid.org/0009-0003-6265-51
 
 > **Abstract.** A dense Green matrix on a grounded path has local
 > adjacent-difference structure. This note derives exact rational algorithms
-> for its principal minors, fixed-cardinality sampling, and inclusion
-> marginals, then records a Delannoy specialization and the
+> for its principal minors, fixed-cardinality sampling, and unconditioned
+> L-ensemble inclusion marginals, then records a Delannoy specialization and the
 > implementation-verification boundary.
 >
 > **Keywords.** Determinantal point processes; exact arithmetic; Green
@@ -33,9 +33,9 @@ expose that line:
 2. the inverse of `B` is tridiagonal.
 
 The first fact gives an $O(nk)$ dynamic program and an exact backward sampler
-for the size-`k` DPP. The second gives all inclusion marginals with two
-continuant recurrences. A Delannoy Green kernel splits into two such paths,
-one on the even indices and one on the odd indices.
+for the size-`k` DPP. The second gives all unconditioned L-ensemble inclusion
+marginals with two continuant recurrences. A Delannoy Green kernel splits into
+two such paths, one on the even indices and one on the odd indices.
 
 All complexity statements in this note count exact arithmetic operations.
 They do not treat arbitrarily large integers or rationals as constant-size
@@ -200,7 +200,7 @@ $O(n)$ because $k\le n$.
 The one-shot sampler builds the same plan internally. Preparation is worth
 separating when several draws use the same tails and cardinality.
 
-## 4. Every marginal from the tridiagonal inverse
+## 4. Every unconditioned L-ensemble marginal from the tridiagonal inverse
 
 For the L-ensemble $yB$, the marginal kernel is
 
@@ -417,7 +417,7 @@ all possible proofs.
 | cardinality weights through $k$ | $O(nk)$ | $O(nk)$ | one min kernel |
 | prepare a size-$k$ sampler | $O(nk)$ | $O(nk)$ | one or two paths |
 | draw from a prepared plan | $O(n+k)$ | $O(k)$ temporary | one or two paths |
-| all inclusion marginals | $O(n)$ | $O(n)$ | one min kernel; two passes |
+| all unconditioned L-ensemble inclusion marginals | $O(n)$ | $O(n)$ | one min kernel; two passes |
 | varying-size Delannoy draw | $O(n)$ | $O(n)$ | two parity paths |
 
 These counts expose the structural saving over generic dense linear algebra.

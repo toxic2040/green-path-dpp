@@ -15,8 +15,8 @@ positive rational tail sequence `s_0 > ... > s_(n-1) > 0`:
 - the backward branch probabilities multiply to the fixed-cardinality DPP
   law;
 - preparing once and drawing repeatedly does not change that law; and
-- the two-continuant formula returns every one-point marginal in `O(n)` exact
-  arithmetic operations.
+- the two-continuant formula returns every unconditioned L-ensemble one-point
+  marginal in `O(n)` exact arithmetic operations.
 
 These are mathematical derivations in ordinary algebra. Most have not been
 formalized in a proof assistant; the exceptions, as of 2026-08-03, are recorded

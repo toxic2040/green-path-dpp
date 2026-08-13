@@ -47,7 +47,7 @@ def green_tails(n: int) -> tuple[Fraction, ...]:
 
 
 def green_matrix(n: int) -> Matrix:
-    """Construct B_n=(I-K_n^2)^-1 from the explicit parity kernel."""
+    """Construct the Delannoy parity Green matrix ``B_n`` explicitly."""
 
     tails = green_tails(n)
     return tuple(
