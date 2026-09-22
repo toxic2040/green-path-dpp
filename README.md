@@ -173,6 +173,12 @@ Version 0.1.0 is archived at
 [doi:10.5281/zenodo.21778518](https://doi.org/10.5281/zenodo.21778518).
 Machine-readable citation metadata is in [CITATION.cff](CITATION.cff).
 
+The other records in the same four-paper program:
+
+- *Strict total positivity of a real Delannoy multiplication table: the sharp half-line threshold*, [doi:10.5281/zenodo.21778524](https://doi.org/10.5281/zenodo.21778524)
+- *Odd cycles, sech spectra, and a square-tail inequality*, [doi:10.5281/zenodo.21853982](https://doi.org/10.5281/zenodo.21853982)
+- *The sharp constant in the shift-wall bridge for odd-cycle polynomials*, [doi:10.5281/zenodo.21866366](https://doi.org/10.5281/zenodo.21866366)
+
 ## License
 
 The code is MIT licensed. The documentation and verification records are
